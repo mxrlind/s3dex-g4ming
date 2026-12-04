@@ -16,15 +16,23 @@ create table if not exists public.membros (
   created_at timestamptz not null default now()
 );
 
-create or replace function public.is_member() returns boolean
+create schema if not exists private;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_member() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.membros m where m.email = lower(coalesce(auth.jwt()->>'email','')));
 $$;
 
-create or replace function public.is_admin() returns boolean
+create or replace function private.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.membros m where m.email = lower(coalesce(auth.jwt()->>'email','')) and m.role = 'admin');
 $$;
+
+revoke execute on function private.is_member() from public, anon;
+revoke execute on function private.is_admin() from public, anon;
+grant execute on function private.is_member() to authenticated;
+grant execute on function private.is_admin() to authenticated;
 
 create or replace function public.touch_updated_at() returns trigger
 language plpgsql set search_path = '' as $$
@@ -42,37 +50,37 @@ create policy docs_read on public.docs for select using (true);
 
 drop policy if exists docs_insert on public.docs;
 create policy docs_insert on public.docs for insert to authenticated with check (
-  case when collection = 'site' then public.is_admin()
-       else public.is_admin() or (public.is_member() and author_id = auth.uid()) end
+  case when collection = 'site' then private.is_admin()
+       else private.is_admin() or (private.is_member() and author_id = auth.uid()) end
 );
 
 drop policy if exists docs_update on public.docs;
 create policy docs_update on public.docs for update to authenticated
 using (
-  case when collection = 'site' then public.is_admin()
-       else public.is_admin() or (public.is_member() and author_id = auth.uid()) end
+  case when collection = 'site' then private.is_admin()
+       else private.is_admin() or (private.is_member() and author_id = auth.uid()) end
 )
 with check (
-  case when collection = 'site' then public.is_admin()
-       else public.is_admin() or (public.is_member() and author_id = auth.uid()) end
+  case when collection = 'site' then private.is_admin()
+       else private.is_admin() or (private.is_member() and author_id = auth.uid()) end
 );
 
 drop policy if exists docs_delete on public.docs;
 create policy docs_delete on public.docs for delete to authenticated using (
-  public.is_admin() or (collection <> 'site' and public.is_member() and author_id = auth.uid())
+  private.is_admin() or (collection <> 'site' and private.is_member() and author_id = auth.uid())
 );
 
 drop policy if exists membros_read on public.membros;
 create policy membros_read on public.membros for select to authenticated
-using (email = lower(coalesce(auth.jwt()->>'email','')) or public.is_admin());
+using (email = lower(coalesce(auth.jwt()->>'email','')) or private.is_admin());
 
 drop policy if exists membros_insert on public.membros;
 create policy membros_insert on public.membros for insert to authenticated
-with check (public.is_admin() and role = 'membro');
+with check (private.is_admin() and role = 'membro');
 
 drop policy if exists membros_delete on public.membros;
 create policy membros_delete on public.membros for delete to authenticated
-using (public.is_admin() and role = 'membro');
+using (private.is_admin() and role = 'membro');
 
 -- atualização ao vivo
 do $$ begin
@@ -87,8 +95,8 @@ on conflict (id) do nothing;
 
 drop policy if exists midia_upload on storage.objects;
 create policy midia_upload on storage.objects for insert to authenticated
-with check (bucket_id = 'midia' and public.is_member() and (storage.foldername(name))[1] = auth.uid()::text);
+with check (bucket_id = 'midia' and private.is_member() and (storage.foldername(name))[1] = auth.uid()::text);
 
 drop policy if exists midia_delete on storage.objects;
 create policy midia_delete on storage.objects for delete to authenticated
-using (bucket_id = 'midia' and (owner_id = auth.uid()::text or public.is_admin()));
+using (bucket_id = 'midia' and (owner_id = auth.uid()::text or private.is_admin()));

@@ -416,6 +416,25 @@ body[data-view=resultado] .cols aside{order:-1}
 .sidecamp .more2{display:inline-block;margin-top:6px;font:700 13px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--link);text-decoration:none}
 .camptag{display:block;font:700 11px/1.2 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--link);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .camptag:hover{text-decoration:underline}
+.cconf{display:inline-flex;align-items:center;gap:5px;font:700 13px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase;color:var(--win)}
+.cconf.full{color:var(--loss)}
+.going{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:4px 18px;padding:14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:4px}
+.going .btn{min-height:46px;font-size:17px;padding:12px 20px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.going .btn .cicon{width:18px;height:18px}
+.going .btn.in{background:var(--win);border-color:var(--win);color:#04170d}
+.going .who3{display:grid;gap:2px;font-size:13px;color:var(--mute);margin-right:auto}
+.going .who3 b{font:700 18px/1.1 var(--fh);text-transform:uppercase;letter-spacing:.03em;color:var(--ink)}
+.linkish{background:none;border:0;padding:0;color:var(--link);font:inherit;cursor:pointer;text-decoration:underline}
+.btn.wa{background:#25d366;border-color:#25d366;color:#04170d;text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:640px){.prof .stats div{flex:1 1 calc(50% - 4px)}.going .btn{flex:1 1 100%;justify-content:center}}
+.btn.wa:hover{filter:brightness(1.06)}
+.created{margin-block:4px 14px;padding:12px 14px;border-radius:4px;background:color-mix(in srgb,var(--win) 16%,var(--panel));border:1px solid var(--win);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.created p{font-size:14px}
+.wgrid{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow-y:auto}
+.wgrid label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:3px;background:var(--bg);cursor:pointer;font:600 15px/1 var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.wgrid input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+.wgrid label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 22%,var(--bg))}
+.wgrid label:has(input:focus-visible){outline:2px solid var(--yel);outline-offset:2px}
 @media(max-width:640px){
 .bnav{grid-template-columns:repeat(7,minmax(0,1fr))}
 .bnav a{font-size:11px;letter-spacing:.03em}
@@ -627,9 +646,18 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
     <fieldset class="fset"><legend>Jogadores (camp individual ou avulsos)</legend><div class="cpick" id="c-players"></div></fieldset>
     <label>Outros participantes<input id="c-extra" maxlength="300" placeholder="separados por vírgula: Time do primo, Fulano…"></label>
     <label>Regras e detalhes<textarea id="c-desc" rows="4" maxlength="2000" placeholder="Horário de check-in, mapas, quem faz a chave…"></textarea></label>
-    <label>Campeão (preenche quando acabar)<input id="c-champ" list="teamlist" maxlength="40" autocomplete="off"></label>
+    <div class="two keep"><label>Campeão (preenche quando acabar)<input id="c-champ" list="teamlist" maxlength="40" autocomplete="off"></label><label>Vagas<input id="c-vagas" type="number" inputmode="numeric" min="0" max="999" placeholder="sem limite"></label></div>
     <p class="err" id="cErr" role="alert"></p>
     <div class="actions"><button type="submit" class="btn post" id="cSend">Salvar campeonato</button></div>
+  </form>
+
+  <form class="sheet" id="formWho" novalidate hidden aria-labelledby="wTitle">
+    <div class="sheethead"><h2 id="wTitle">Quem é você?</h2><button type="button" class="x-btn" data-close aria-label="Fechar">×</button></div>
+    <p class="lmsg">Escolhe seu jogador uma vez só. É ele que aparece na lista de confirmados.</p>
+    <div class="wgrid" id="w-list" role="radiogroup" aria-label="Jogadores"></div>
+    <label>Não tá na lista? Seu nick<input id="w-nick" maxlength="24" autocomplete="off"></label>
+    <p class="err" id="wErr" role="alert"></p>
+    <div class="actions"><button type="submit" class="btn post" id="wSend">Salvar</button></div>
   </form>
 
   <form class="sheet" id="formLogin" novalidate hidden aria-labelledby="lTitle">
@@ -653,8 +681,8 @@ const LABEL={resultado:'Resultado',play:'Play',noticia:'Notícia'};
 const HASH={resultados:'resultado',plays:'play',noticias:'noticia'};
 const TITLES={'':'Últimas',resultado:'Resultados',play:'Plays',noticia:'Notícias'};
 const BASEGAMES=['CS2','Valorant','League of Legends','Rocket League','Fortnite','EA FC','Free Fire','Dota 2'];
-let camps=[],sobre=null,anchor='',posts=[],teams=[],players=[],db=null,assets=null,uid=null,email='',canEdit=false,canWrite=false,membros=[];
-const ld={posts:false,teams:false,players:false,site:false,camps:false};
+let camps=[],rsvps=[],perfis=[],justCreated='',pendingCamp='',sobre=null,anchor='',posts=[],teams=[],players=[],db=null,assets=null,uid=null,email='',canEdit=false,canWrite=false,membros=[];
+const ld={posts:false,teams:false,players:false,site:false,camps:false,rsvp:false,perfis:false};
 const DEF={lema:$('#hLema').textContent,texto:$('#aText').textContent};
 let noDb=false,timedOut=false,failed=false;
 let view='feed',filter='',game='',type='resultado',armed=null,editing=null,pid=null,lastFocus=null,prevUrl='';
@@ -731,9 +759,40 @@ function campWho(c){
 }
 const campInfo=c=>(c.format||c.place||c.prize)?`<div class="cinfo">${c.format?`<span>${esc(c.format)}</span>`:''}${c.place?`<span>${esc(c.place)}</span>`:''}${c.prize?`<span>Prêmio <strong>${esc(c.prize)}</strong></span>`:''}</div>`:'';
 const campDate=c=>{const w=num(c.when);if(!w)return'<div class="cdate"><b>?</b><span>data</span></div>';const d=new Date(w);return `<div class="cdate"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span><small>${esc(d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''))} · ${pad(d.getHours())}:${pad(d.getMinutes())}</small></div>`};
+const CHECK='<svg class="cicon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const going=c=>rsvps.filter(r=>r.camp===c.id);
+const mine=c=>uid?rsvps.find(r=>r.camp===c.id&&r.authorId===uid):null;
+const me=()=>uid?perfis.find(x=>x.authorId===uid&&x.id===uid):null;
+const vagasOf=c=>num(c.vagas)>0?Math.round(num(c.vagas)):0;
+const isFull=c=>{const v=vagasOf(c);return v>0&&going(c).length>=v};
+const confLine=c=>{const n=going(c).length,v=vagasOf(c);if(!n&&!v)return'';return `<span class="cconf${v&&n>=v?' full':''}">${CHECK}${v?`${n}/${v} ${n>=v?'· lotado':'vagas'}`:`${n} ${n===1?'confirmado':'confirmados'}`}</span>`};
+const rsvpCard=r=>{const p=players.find(x=>x.id===r.playerId);return p?pcard(p):`<div class="pcard">${av('',r.nick||'?',null,'md')}<strong>${esc(r.nick||'Alguém')}</strong></div>`};
+function waText(c){
+  const w=num(c.when),d=w?new Date(w):null,n=going(c).length,v=vagasOf(c),url=location.origin+location.pathname+'#c-'+c.id;
+  return [`🏆 *${c.name}*`,
+    [c.game,c.format].filter(Boolean).length?`🎮 ${[c.game,c.format].filter(Boolean).join(' · ')}`:'',
+    d?`📅 ${d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'})} às ${pad(d.getHours())}:${pad(d.getMinutes())}`:'',
+    c.place?`📍 ${c.place}`:'',c.prize?`💰 Prêmio: ${c.prize}`:'',
+    `✅ ${n} ${n===1?'confirmado':'confirmados'}${v?` de ${v} vagas`:''}`,'',`Confirma presença: ${url}`].filter((x,i)=>x!==''||i===6).join('\n');
+}
+const waBtn=c=>`<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(waText(c))}" target="_blank" rel="noopener">Avisar no WhatsApp</a>`;
+function goingBox(c,st){
+  const m=mine(c),n=going(c).length,full=isFull(c),open=st!=='done';
+  let btn='';
+  if(open){
+    if(m)btn=`<button type="button" class="btn in" data-rsvp="${esc(c.id)}">${CHECK}Tô dentro (desmarcar)</button>`;
+    else if(full)btn='<button type="button" class="btn" disabled>Lotado</button>';
+    else btn=`<button type="button" class="btn post" data-rsvp="${esc(c.id)}">${CHECK}Vou jogar</button>`;
+  }
+  const v=vagasOf(c),cnt=v?`${n} de ${v} vagas`:`${n} ${n===1?'confirmado':'confirmados'}`;
+  const who=m&&me()?` · você está como <strong>${esc(players.find(x=>x.id===me().playerId)?.nick||me().nick||'?')}</strong> <button type="button" class="linkish" data-who="${esc(c.id)}">trocar</button>`:'';
+  const hint=open&&!uid?' · entra pra confirmar':open&&uid&&!canWrite?' · seu e-mail precisa ser liberado pra confirmar':'';
+  return `<div class="going"><span class="who3"><b>${esc(cnt)}</b><span>${open?'Presença no camp':'Camp encerrado'}${hint}${who}</span></span>${btn}${open?waBtn(c):''}</div>`;
+}
+
 function campCard(c){
   const st=campState(c);
-  return `<a class="ccard${st==='done'?' done':''}" href="#c-${esc(c.id)}">${campDate(c)}<div class="cbody"><div class="ctop">${c.game?`<span class="ptag">${esc(c.game)}</span>`:''}<span class="cst ${st}">${esc(campLabel(c,st))}</span></div><h3>${esc(c.name)}</h3>${campInfo(c)}${campWho(c)}${c.champ?`<span class="champ">${TROPHY}${esc(c.champ)}</span>`:''}</div></a>`;
+  return `<a class="ccard${st==='done'?' done':''}" href="#c-${esc(c.id)}">${campDate(c)}<div class="cbody"><div class="ctop">${c.game?`<span class="ptag">${esc(c.game)}</span>`:''}<span class="cst ${st}">${esc(campLabel(c,st))}</span></div><h3>${esc(c.name)}</h3>${campInfo(c)}${campWho(c)}${confLine(c)}${c.champ?`<span class="champ">${TROPHY}${esc(c.champ)}</span>`:''}</div></a>`;
 }
 const campTag=p=>{const c=campById(p.camp);return c?`<a class="camptag" href="#c-${esc(c.id)}">${esc(c.name)}</a>`:''};
 const rankTable=rk=>rk.length?`<table><thead><tr><th>#</th><th>Time</th><th>V</th><th>D</th><th>Saldo</th></tr></thead><tbody>${rk.map((o,i)=>`<tr><td>${i+1}</td><td><span class="tn">${nlogo(o.n)}${teamLink(o.n)}</span></td><td>${o.v}</td><td>${o.d}</td><td class="${o.s>0?'pos':o.s<0?'neg':''}">${o.s>0?'+':''}${o.s}</td></tr>`).join('')}</tbody></table>`:'<p class="none">A tabela monta sozinha com os resultados do camp.</p>';
@@ -877,9 +936,11 @@ function renderCamp(el){
   const st=campState(c),w=num(c.when),rs=posts.filter(p=>p.type==='resultado'&&p.camp===c.id),{ts,ps,ex,n}=campParts(c);
   const left=w>Date.now()?Math.ceil((w-Date.now())/36e5):0,falta=left>48?Math.round(left/24)+' dias':left?left+' h':'';
   const who2=[...ts.map(t=>`<a class="pcard" href="#t-${esc(t.id)}">${tlogo(t,'md')}<strong>${esc(t.name)}</strong>${t.tag?`<span class="tn">${esc(t.tag)}</span>`:''}</a>`),...ps.map(pcard),...ex.map(x=>`<div class="pcard">${av('',x,null,'md')}<strong>${esc(x)}</strong></div>`)].join('');
-  el.innerHTML=back+`<section class="prof" style="--c:${st==='done'?'#8d9bbd':'#ffd400'}">${campDate(c)}<div><h2 class="pname">${esc(c.name)}</h2><div class="meta">${c.game?`<span class="tag">${esc(c.game)}</span>`:''}<span class="cst ${st}">${esc(campLabel(c,st))}</span>${c.champ?`<span class="champ">${TROPHY}${esc(c.champ)}</span>`:''}</div><div class="stats"><div><b>${n}</b><span>Participantes</span></div><div><b>${rs.length}</b><span>Jogos</span></div>${falta?`<div><b>${falta}</b><span>Pra começar</span></div>`:''}</div>${campInfo(c)?`<div style="margin-top:12px">${campInfo(c)}</div>`:''}</div></section>`
+  el.innerHTML=back+`<section class="prof" style="--c:${st==='done'?'#8d9bbd':'#ffd400'}">${campDate(c)}<div><h2 class="pname">${esc(c.name)}</h2><div class="meta">${c.game?`<span class="tag">${esc(c.game)}</span>`:''}<span class="cst ${st}">${esc(campLabel(c,st))}</span>${c.champ?`<span class="champ">${TROPHY}${esc(c.champ)}</span>`:''}</div><div class="stats"><div><b>${n}</b><span>Participantes</span></div><div><b>${going(c).length}${vagasOf(c)?'/'+vagasOf(c):''}</b><span>Confirmados</span></div><div><b>${rs.length}</b><span>Jogos</span></div>${falta?`<div><b>${falta}</b><span>Pra começar</span></div>`:''}</div>${campInfo(c)?`<div style="margin-top:12px">${campInfo(c)}</div>`:''}</div></section>`
+    +(justCreated===c.id?`<div class="created"><p><strong>Camp criado!</strong> O Discord do grupo é avisado sozinho. Pra mandar no grupo do WhatsApp, toca em <strong>Avisar no WhatsApp</strong> aqui embaixo.</p></div>`:'')
+    +goingBox(c,st)
     +(c.desc?`<p class="bio">${esc(c.desc)}</p>`:'')+link(c.link)+own('camp',c)
-    +`<div class="pcols"><section><h3 class="ph">Quem joga</h3>${who2?`<div class="pgrid">${who2}</div>`:'<p class="none">Ninguém confirmado ainda.</p>'}<h3 class="ph" style="margin-top:26px">Jogos do campeonato</h3>${rs.length?rs.map(x=>card(x,1)).join(''):'<p class="none">Nenhum jogo postado. Na hora de postar o resultado, escolhe este campeonato.</p>'}${canPost()?`<p style="margin-top:12px"><button type="button" class="btn post" data-open data-camp="${esc(c.id)}">Postar resultado do camp</button></p>`:''}</section><section class="panel"><h3>Tabela</h3>${rankTable(rankOf(rs))}</section></div>`;
+    +`<div class="pcols"><section>${going(c).length?`<h3 class="ph">Confirmados</h3><div class="pgrid" style="margin-bottom:26px">${going(c).map(rsvpCard).join('')}</div>`:''}<h3 class="ph">Quem joga</h3>${who2?`<div class="pgrid">${who2}</div>`:'<p class="none">Ninguém confirmado ainda.</p>'}<h3 class="ph" style="margin-top:26px">Jogos do campeonato</h3>${rs.length?rs.map(x=>card(x,1)).join(''):'<p class="none">Nenhum jogo postado. Na hora de postar o resultado, escolhe este campeonato.</p>'}${canPost()?`<p style="margin-top:12px"><button type="button" class="btn post" data-open data-camp="${esc(c.id)}">Postar resultado do camp</button></p>`:''}</section><section class="panel"><h3>Tabela</h3>${rankTable(rankOf(rs))}</section></div>`;
 }
 
 function renderProfile(){
@@ -941,7 +1002,7 @@ function render(){
 }
 
 function route(){
-  const h=decodeURIComponent(location.hash.slice(1));armed=null;anchor=h==='sobre'?'sobre':'';
+  const h=decodeURIComponent(location.hash.slice(1));if(h!=='c-'+justCreated)justCreated='';armed=null;anchor=h==='sobre'?'sobre':'';
   if(h==='times')view='times';
   else if(h==='campeonatos')view='camps';
   else if(/^c-[a-z0-9-]+$/.test(h)){view='camp';pid=h.slice(2)}
@@ -1024,6 +1085,17 @@ document.addEventListener('click',async e=>{
   if(ds.go)return go(ds.go);
   if(ds.g!==undefined){game=ds.g;return render()}
   if(ds.t&&t.closest('#seg'))return setType(ds.t);
+  if(ds.who)return openWho(ds.who,true);
+  if(ds.rsvp){
+    if(!uid){$('#lErr').textContent='';return openModal($('#formLogin'))}
+    if(!canPost())return;
+    const c=campById(ds.rsvp);if(!c)return;const m=mine(c);
+    if(!m&&!me())return openWho(c.id);
+    t.disabled=true;
+    try{if(m)await db.collection('rsvp').doc(m.id).delete();else await doRsvp(c)}
+    catch(x){t.disabled=false;t.textContent=x?.code==='invalid_argument'?'Seu e-mail não está liberado':'Não deu, tenta de novo'}
+    return;
+  }
   if(ds.new)return ds.new==='camp'?openCamp():ds.new==='team'?openTeam():openPlayer(null,ds.team);
   if(ds.edit){const [k,id]=ds.edit.split(':');return k==='camp'?openCamp(campById(id)):k==='team'?openTeam(teamById(id)):openPlayer(players.find(p=>p.id===id))}
   if(ds.del||ds.delx){
@@ -1101,10 +1173,36 @@ $('#formSobre').addEventListener('submit',e=>{
   });
 });
 
+async function doRsvp(c){
+  if(isFull(c))throw new Error('lotado');
+  const m=me()||{};
+  await db.collection('rsvp').doc((c.id+'--'+uid).slice(0,80)).set({camp:c.id,playerId:m.playerId||'',nick:m.nick||'',createdAt:Date.now(),authorId:uid});
+}
+function openWho(campId,change){
+  pendingCamp=change?'':campId;const cur=me();
+  $('#w-list').innerHTML=[...players].sort(byNick).map(p=>`<label><input type="radio" name="w-p" value="${esc(p.id)}"${cur?.playerId===p.id?' checked':''}>${pav(p,'sm')}${esc(p.nick)}</label>`).join('')||'<p class="none">Nenhum jogador cadastrado.</p>';
+  $('#w-nick').value=cur&&!cur.playerId?cur.nick||'':'';$('#wErr').textContent='';
+  openModal($('#formWho'));
+}
+$('#formWho').addEventListener('input',e=>{if(e.target.id==='w-nick'&&e.target.value.trim())for(const r of $$('#w-list input'))r.checked=false;if(e.target.name==='w-p')$('#w-nick').value=''});
+$('#formWho').addEventListener('submit',e=>{
+  e.preventDefault();const pid2=$('#w-list input:checked')?.value||'',nick=$('#w-nick').value.trim(),err=$('#wErr');
+  if(!pid2&&!nick){err.textContent='Escolhe seu jogador ou escreve seu nick.';return}
+  const pl=players.find(p=>p.id===pid2);
+  save($('#wSend'),err,async()=>{
+    await db.collection('perfis').doc(uid).set({playerId:pl?pl.id:'',nick:pl?pl.nick:nick,updatedAt:Date.now(),authorId:uid});
+    perfis=[...perfis.filter(x=>x.id!==uid),{id:uid,authorId:uid,playerId:pl?pl.id:'',nick:pl?pl.nick:nick}];
+    const c=campById(pendingCamp);pendingCamp='';
+    if(c&&!mine(c))await doRsvp(c);
+    const mr=c?null:rsvps.filter(r=>r.authorId===uid);
+    if(mr?.length)for(const r of mr)await db.collection('rsvp').doc(r.id).set({camp:r.camp,playerId:pl?pl.id:'',nick:pl?pl.nick:nick,createdAt:num(r.createdAt)||Date.now(),authorId:uid});
+  });
+});
+
 function openCamp(c){
   if(!canPost())return;editing=c||null;
   $('#cTitle').textContent=c?'Editar campeonato':'Novo campeonato';
-  for(const k of ['name','game','format','place','prize','link','desc','champ'])$('#c-'+k).value=c?.[k]||'';
+  for(const k of ['name','game','format','place','prize','link','desc','champ','vagas'])$('#c-'+k).value=c?.[k]||'';
   $('#c-when').value=num(c?.when)?toLocalInput(num(c.when)):'';
   $('#c-extra').value=(Array.isArray(c?.extra)?c.extra:[]).join(', ');
   const ts=new Set(c?.teams||[]),ps=new Set(c?.players||[]);
@@ -1120,10 +1218,10 @@ $('#formCamp').addEventListener('submit',e=>{
   if(v('link')&&!/^https:\/\//i.test(v('link'))){err.textContent='O link precisa começar com https://';return}
   const picked=sel=>$$(sel+' input:checked').map(i=>i.value);
   save($('#cSend'),err,async()=>{
-    const d={name,game:v('game'),when:w,format:v('format'),place:v('place'),prize:v('prize'),link:v('link'),desc:v('desc'),champ:v('champ'),teams:picked('#c-teams'),players:picked('#c-players'),extra:v('extra').split(',').map(x=>x.trim()).filter(Boolean).slice(0,40),createdAt:ed?.createdAt||Date.now(),updatedAt:Date.now(),authorId:ed?.authorId||uid||''};
+    const d={name,vagas:num(v('vagas'))>0?Math.round(num(v('vagas'))):'',game:v('game'),when:w,format:v('format'),place:v('place'),prize:v('prize'),link:v('link'),desc:v('desc'),champ:v('champ'),teams:picked('#c-teams'),players:picked('#c-players'),extra:v('extra').split(',').map(x=>x.trim()).filter(Boolean).slice(0,40),createdAt:ed?.createdAt||Date.now(),updatedAt:Date.now(),authorId:ed?.authorId||uid||''};
     const id=ed?.id||mkId(name);
     await db.collection('camps').doc(id).set(clean(d));
-    return()=>{location.hash='c-'+id};
+    return()=>{if(!ed)justCreated=id;location.hash='c-'+id};
   });
 });
 
@@ -1241,7 +1339,7 @@ $('#lNew').addEventListener('click',()=>auth('new'));
   const fail=()=>{clearTimeout(timer);failed=true;ld.posts=ld.teams=ld.players=true;render()};
   const listen=(qq,k,f)=>qq.onSnapshot(sn=>{
     const rows=sn.docs.map(x=>({...x.data(),id:x.id})).filter(f);
-    if(k==='posts')posts=rows;else if(k==='teams')teams=rows;else if(k==='camps')camps=rows;else players=rows;
+    if(k==='posts')posts=rows;else if(k==='teams')teams=rows;else if(k==='camps')camps=rows;else if(k==='rsvp')rsvps=rows;else if(k==='perfis')perfis=rows;else players=rows;
     ld[k]=true;if(k==='posts'){timedOut=false;clearTimeout(timer)}
     if(modal.hidden||k==='posts')render();else lists();
   },fail);
@@ -1249,6 +1347,8 @@ $('#lNew').addEventListener('click',()=>auth('new'));
   listen(db.collection('teams').limit(300),'teams',okName('name'));
   listen(db.collection('players').limit(500),'players',okName('nick'));
   listen(db.collection('camps').limit(200),'camps',okName('name'));
+  listen(db.collection('rsvp').limit(3000),'rsvp',x=>typeof x.camp==='string');
+  listen(db.collection('perfis').limit(500),'perfis',()=>true);
   db.collection('site').limit(10).onSnapshot(sn=>{sobre=sn.docs.map(x=>({...x.data(),id:x.id})).find(r=>r.id==='sobre')||null;ld.site=true;if(modal.hidden)render()},()=>{ld.site=true;render()});
   sb.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const c=p.new?.collection||p.old?.collection;if(c)reload(c);else for(const k in loaders)reload(k)}).subscribe();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const k in loaders)reload(k)});

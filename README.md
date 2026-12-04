@@ -9,16 +9,17 @@ Site do grupo: resultados, plays, notícias, ranking, MVPs e o elenco. HTML est�
 - `fotos/`: fotos do elenco migradas do site antigo
 - `supabase/schema.sql`: tabelas, regras de acesso (RLS), tempo real e bucket `midia`
 - `supabase/seed.sql`: time S3DEX e os 7 jogadores
+- `supabase/functions/cadastro`: cria a conta, já confirmada, só pra e-mail liberado (dispensa o e-mail de confirmação)
 
 ## Quem pode o quê
 - Qualquer pessoa vê o site, sem login.
-- Pra postar, a pessoa cria conta em **Entrar** (e-mail + senha) e o e-mail precisa estar liberado pelo admin.
+- Pra postar, o admin libera o e-mail da pessoa e ela cria a conta em **Entrar → Criar conta** (e-mail + senha).
 - O admin edita o "Quem somos" e libera e-mails em **Quem somos → Editar → Quem pode postar**.
 - Cada um edita e apaga só o que postou. O admin pode tudo.
 
 ## Montar do zero
 1. No Supabase, rode `supabase/schema.sql` e depois `supabase/seed.sql`.
 2. Torne-se admin: `insert into public.membros (email, role) values ('seu@email.com', 'admin');`
-3. Em Authentication → Sign In / Providers → Email, desligue **Confirm email** (o e-mail grátis do Supabase não manda pra quem não é da equipe do projeto).
+3. Publique a função `supabase/functions/cadastro` com verify_jwt desligado (ela mesma confere a lista de membros).
 4. Preencha `config.js` com a URL e a chave publishable (Project Settings → API).
 5. Na Vercel: Add New → Project → importe este repositório → Deploy (sem framework, sem build).

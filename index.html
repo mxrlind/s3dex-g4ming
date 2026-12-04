@@ -444,7 +444,7 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
     <div class="aside2">
       <div class="panel"><h3>O que a gente joga</h3><div class="gch2" id="aGames"><p class="none">Carregando…</p></div></div>
       <div class="panel"><h3>Destaques</h3><div id="aHl"><p class="none">Carregando…</p></div></div>
-      <div class="join" id="aJoin"><h3>Quer jogar com a gente?</h3><p>Chama alguém do grupo. Pra postar no site, cria sua conta em Entrar e pede pro admin liberar seu e-mail.</p></div>
+      <div class="join" id="aJoin"><h3>Quer jogar com a gente?</h3><p>Chama alguém do grupo. Pra postar no site, pede pro admin liberar seu e-mail e cria sua conta em Entrar.</p></div>
     </div>
   </div>
 </section>
@@ -558,7 +558,7 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
 
   <form class="sheet" id="formLogin" novalidate hidden aria-labelledby="lTitle">
     <div class="sheethead"><h2 id="lTitle">Entrar</h2><button type="button" class="x-btn" data-close aria-label="Fechar">×</button></div>
-    <p class="lmsg" id="lMsg">Primeira vez? Coloca e-mail e senha e toca em Criar conta. Depois pede pro admin liberar seu e-mail pra postar.</p>
+    <p class="lmsg" id="lMsg">Primeira vez? Pede pro admin liberar seu e-mail, depois coloca e-mail e uma senha nova e toca em Criar conta.</p>
     <label>E-mail<input id="l-email" type="email" autocomplete="email" inputmode="email" maxlength="120"></label>
     <label>Senha<input id="l-pass" type="password" autocomplete="current-password" minlength="6" maxlength="72"></label>
     <p class="err" id="lErr" role="alert"></p>
@@ -702,7 +702,7 @@ function home(){
   const inv=/^https:\/\//i.test(s.convite||'')?s.convite:'';
   const jb=inv?`<a class="btn" href="${esc(inv)}" target="_blank" rel="noopener">Entrar no grupo ↗</a>`:'';
   $('#hJoin').innerHTML=inv?`<a class="btn ghost" href="${esc(inv)}" target="_blank" rel="noopener">Entrar no grupo ↗</a>`:'';
-  $('#aJoin').innerHTML=`<h3>Quer jogar com a gente?</h3><p>${inv?'Entra no grupo e chama a galera pra partida.':'Chama alguém do grupo. Pra postar no site, cria sua conta em Entrar e pede pro admin liberar seu e-mail.'}</p>${jb}${!inv&&adm?'<p><strong>Só você vê isto:</strong> coloque o link do Discord ou WhatsApp em Editar e o botão aparece aqui e na capa.</p>':''}`;
+  $('#aJoin').innerHTML=`<h3>Quer jogar com a gente?</h3><p>${inv?'Entra no grupo e chama a galera pra partida.':'Chama alguém do grupo. Pra postar no site, pede pro admin liberar seu e-mail e cria sua conta em Entrar.'}</p>${jb}${!inv&&adm?'<p><strong>Só você vê isto:</strong> coloque o link do Discord ou WhatsApp em Editar e o botão aparece aqui e na capa.</p>':''}`;
 }
 function openSobre(){
   if(!(canPost()&&canEdit))return;const s=sobre||{};
@@ -1046,7 +1046,12 @@ async function auth(kind){
   if(pw.length<6){err.textContent='A senha precisa de pelo menos 6 caracteres.';return}
   const b=kind==='new'?$('#lNew'):$('#lSend'),label=b.textContent;b.disabled=true;b.textContent='Aguarde…';err.textContent='';
   try{
-    const r=kind==='new'?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});
+    if(kind==='new'){
+      let res,j={};
+      try{res=await fetch(String(CFG.url).replace(/\/+$/,'')+'/functions/v1/cadastro',{method:'POST',headers:{'Content-Type':'application/json',apikey:CFG.key},body:JSON.stringify({email:em,password:pw})});j=await res.json().catch(()=>({}))}catch(x){err.textContent='Sem conexão. Tenta de novo.';return}
+      if(!res.ok){err.textContent=({nao_liberado:'Seu e-mail ainda não foi liberado. Pede pro admin colocar ele na lista.',ja_existe:'Esse e-mail já tem conta. Toca em Entrar.',email:'Coloca um e-mail válido.',senha:'A senha precisa de 6 a 72 caracteres.'})[j.error]||'Não deu pra criar a conta agora.';return}
+    }
+    const r=await sb.auth.signInWithPassword({email:em,password:pw});
     if(r.error){const m=r.error.message||'';err.textContent=/invalid login/i.test(m)?'E-mail ou senha errados.':/already registered/i.test(m)?'Esse e-mail já tem conta. Toca em Entrar.':/not confirmed/i.test(m)?'Falta confirmar o e-mail. Fala com o admin.':r.error.status===429?'Muitas tentativas. Espera um pouco.':'Não deu: '+m;return}
     if(!r.data.session){err.textContent='Conta criada, mas falta confirmar o e-mail. Fala com o admin.';return}
     $('#l-pass').value='';closeModal();

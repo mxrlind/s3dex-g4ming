@@ -1,7 +1,7 @@
 -- S3DEX G4MING: banco do site (rode uma vez no SQL Editor do Supabase)
 
 create table if not exists public.docs (
-  collection text not null check (collection in ('posts','teams','players','site')),
+  collection text not null check (collection in ('posts','teams','players','site','camps')),
   id text not null check (char_length(id) between 1 and 80),
   data jsonb not null default '{}'::jsonb check (pg_column_size(data) < 20000),
   author_id uuid,

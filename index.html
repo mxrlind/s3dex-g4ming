@@ -375,6 +375,55 @@ body[data-view=resultado] .cols aside{order:-1}
 .join .btn{background:var(--navy);border-color:var(--navy);color:#fff}
 #home+.crawlwrap{padding-top:26px}
 
+/* campeonatos: HLTV-style event cards with a tear-off date block */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px}
+.ccard{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:inherit;overflow:hidden}
+.ccard:hover{border-color:var(--blue)}
+.cdate{display:grid;align-content:center;justify-items:center;gap:3px;min-width:86px;padding:12px 10px;background:var(--navy);color:#fff;border-right:3px solid var(--yel);text-align:center}
+.ccard.done .cdate{border-right-color:var(--line);background:var(--panel2);color:var(--mute)}
+.cdate b{font:800 40px/1 var(--fh);font-variant-numeric:tabular-nums}
+.cdate span{font:700 14px/1 var(--fh);letter-spacing:.12em;text-transform:uppercase;color:var(--yel)}
+.ccard.done .cdate span{color:var(--mute)}
+.cdate small{font:600 12px/1.2 var(--fh);letter-spacing:.06em;text-transform:uppercase;color:#b9c6e8}
+.ccard.done .cdate small{color:var(--mute)}
+.cbody{display:grid;gap:8px;padding:12px 14px;align-content:start}
+.ctop{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.cst{font:700 12px/1 var(--fh);letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border-radius:2px;background:var(--panel2);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.cst.up{background:var(--blue);border-color:var(--blue);color:#fff}
+.cst.today,.cst.live{background:var(--yel);border-color:var(--yel);color:var(--onyel)}
+.cbody h3{font:700 23px/1.08 var(--fh);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.cinfo{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--mute);font-size:13px}
+.cinfo strong{color:var(--ink);font-weight:600}
+.cwho{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.cwho .n{font:600 12px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:4px}
+.champ{display:inline-flex;gap:6px;align-items:center;justify-self:start;padding:4px 8px;border-radius:2px;background:var(--yel);color:var(--onyel);font:700 13px/1 var(--fh);letter-spacing:.06em;text-transform:uppercase}
+.champ svg,.cicon{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.prof .cdate{min-width:0;width:clamp(96px,16vw,148px);aspect-ratio:1;border-radius:4px;border-right:0;border-bottom:4px solid var(--yel)}
+.prof .cdate b{font-size:clamp(40px,7vw,64px)}
+.fset{display:grid;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.fset legend{font:600 12px/1.2 var(--fh);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:0;margin-bottom:6px}
+.cpick{display:flex;flex-wrap:wrap;gap:6px;max-height:210px;overflow-y:auto}
+.cpick label{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:3px;background:var(--bg);cursor:pointer;font:600 15px/1 var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.cpick input{width:18px;height:18px;min-height:0;padding:0;margin:0;accent-color:var(--blue)}
+.cpick label:has(input:checked){border-color:var(--blue);background:color-mix(in srgb,var(--blue) 20%,var(--bg))}
+.sidecamp a.ev{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.sidecamp a.ev:first-child{border-top:0}
+.sidecamp .mini{display:grid;justify-items:center;gap:2px;width:48px;padding:6px 0;background:var(--navy);color:#fff;border-radius:3px;border-bottom:2px solid var(--yel)}
+.sidecamp .mini b{font:800 21px/1 var(--fh)}
+.sidecamp .mini i{font:700 10px/1 var(--fh);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--yel)}
+.sidecamp strong{display:block;font:700 16px/1.1 var(--fh);text-transform:uppercase;letter-spacing:.03em;overflow-wrap:anywhere}
+.sidecamp small{color:var(--mute);font-size:12px}
+.sidecamp .more2{display:inline-block;margin-top:6px;font:700 13px/1 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--link);text-decoration:none}
+.camptag{display:block;font:700 11px/1.2 var(--fh);letter-spacing:.08em;text-transform:uppercase;color:var(--link);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.camptag:hover{text-decoration:underline}
+@media(max-width:640px){
+.bnav{grid-template-columns:repeat(7,minmax(0,1fr))}
+.bnav a{font-size:11px;letter-spacing:.03em}
+.bnav svg{width:21px;height:21px}
+.cdate{min-width:74px;padding:10px 8px}
+.cdate b{font-size:34px}
+}
+
 @media(max-width:980px){.agrid{grid-template-columns:minmax(0,1fr)}.aside2{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}}
 @media(max-width:760px){
 .lgrid{grid-template-columns:minmax(0,1fr);gap:16px}
@@ -398,6 +447,7 @@ body[data-view=resultado] .cols aside{order:-1}
       <a href="#resultados" data-f="resultado">Resultados</a>
       <a href="#plays" data-f="play">Plays</a>
       <a href="#noticias" data-f="noticia">Notícias</a>
+      <a href="#campeonatos" data-f="camps">Campeonatos</a>
       <a href="#times" data-f="times">Times</a>
       <a href="#sobre" data-f="sobre">Quem somos</a>
     </nav>
@@ -456,6 +506,7 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
   <a href="#resultados" data-f="resultado"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9.5v.01M12 14.5v.01M7 10v4M17 10v4"/></svg>Jogos</a>
   <a href="#plays" data-f="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z"/></svg>Plays</a>
   <a href="#noticias" data-f="noticia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/></svg>Notícias</a>
+  <a href="#campeonatos" data-f="camps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5v1.5A3 3 0 0 0 8 10.4M16 6h3.5v1.5a3 3 0 0 1-3.5 2.9M12 13v3.5M8.5 20h7M9.5 20l.5-3.5h4l.5 3.5"/></svg>Camps</a>
   <a href="#times" data-f="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2"/><circle cx="17.2" cy="9" r="2.5"/><path d="M15.8 14.4c2.5-.3 4.4 1.3 4.9 4.3"/></svg>Times</a>
   <a href="#sobre" data-f="sobre"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 9.5h4.2l3 3.6V16h-7.2"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Sobre</a>
 </nav>
@@ -472,6 +523,7 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
       </section>
       <aside>
         <div class="panel" id="sideResults"><h3>Resultados</h3><div id="results"></div></div>
+        <div class="panel sidecamp" id="sideCamp" hidden><h3>Próximos camps</h3><div id="sideCampList"></div><a class="more2" href="#campeonatos">Ver todos os campeonatos</a></div>
         <div class="panel"><h3 id="rankTitle">Ranking</h3><div id="rank"></div></div>
         <div class="panel"><h3>MVPs</h3><div id="mvps" class="bars"></div></div>
       </aside>
@@ -483,6 +535,14 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
     <div class="tgrid" id="teamGrid"></div>
     <div class="head sub"><h2>Jogadores</h2></div>
     <div class="pgrid" id="playerGrid"></div>
+    <div style="height:44px"></div>
+  </section>
+
+  <section id="vCamps" hidden aria-labelledby="campsTitle">
+    <div class="vhead"><div class="head"><h2 id="campsTitle">Campeonatos</h2></div><div class="acts" id="campsActs"><button type="button" class="btn post" data-new="camp">Criar campeonato</button></div></div>
+    <div id="campsUp"></div>
+    <div class="head sub" id="campsDoneHead" hidden><h2>Encerrados</h2></div>
+    <div id="campsDone"></div>
     <div style="height:44px"></div>
   </section>
 
@@ -512,6 +572,7 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
         <label class="tb">Time B<input id="f-tb" list="teamlist" maxlength="30" autocomplete="off"></label>
       </div>
       <div class="two"><label>Mapa ou modo<input id="f-mode" maxlength="40" placeholder="Mirage, MD3, 1v1…"></label><label>MVP<input id="f-mvp" list="playerlist" maxlength="24" autocomplete="off"></label></div>
+      <label id="campWrap" hidden>Campeonato (opcional)<select id="f-camp"></select></label>
     </div>
     <div class="o p n"><label>Título<input id="f-title" maxlength="90"></label></div>
     <div class="o p">
@@ -556,6 +617,21 @@ Tem quem leve a sério, tem quem jogue só pela zoeira e tem quem jure que foi o
     <div class="actions"><button type="submit" class="btn post" id="sSend">Salvar</button></div>
   </form>
 
+  <form class="sheet" id="formCamp" novalidate hidden aria-labelledby="cTitle">
+    <div class="sheethead"><h2 id="cTitle">Novo campeonato</h2><button type="button" class="x-btn" data-close aria-label="Fechar">×</button></div>
+    <label>Nome do campeonato<input id="c-name" maxlength="60" autocomplete="off" placeholder="Copa S3DEX de Verão"></label>
+    <div class="two"><label>Jogo<input id="c-game" list="gamelist" maxlength="40" autocomplete="off"></label><label>Data e hora<input id="c-when" type="datetime-local"></label></div>
+    <div class="two"><label>Formato<input id="c-format" maxlength="60" placeholder="MD1, mata-mata, 5v5…"></label><label>Onde<input id="c-place" maxlength="60" placeholder="Discord, FACEIT, casa do fulano…"></label></div>
+    <div class="two"><label>Prêmio (opcional)<input id="c-prize" maxlength="60" placeholder="R$ 50, pizza, moral…"></label><label>Link (opcional)<input id="c-link" type="url" maxlength="300" placeholder="https://…"></label></div>
+    <fieldset class="fset"><legend>Times que vão jogar</legend><div class="cpick" id="c-teams"></div></fieldset>
+    <fieldset class="fset"><legend>Jogadores (camp individual ou avulsos)</legend><div class="cpick" id="c-players"></div></fieldset>
+    <label>Outros participantes<input id="c-extra" maxlength="300" placeholder="separados por vírgula: Time do primo, Fulano…"></label>
+    <label>Regras e detalhes<textarea id="c-desc" rows="4" maxlength="2000" placeholder="Horário de check-in, mapas, quem faz a chave…"></textarea></label>
+    <label>Campeão (preenche quando acabar)<input id="c-champ" list="teamlist" maxlength="40" autocomplete="off"></label>
+    <p class="err" id="cErr" role="alert"></p>
+    <div class="actions"><button type="submit" class="btn post" id="cSend">Salvar campeonato</button></div>
+  </form>
+
   <form class="sheet" id="formLogin" novalidate hidden aria-labelledby="lTitle">
     <div class="sheethead"><h2 id="lTitle">Entrar</h2><button type="button" class="x-btn" data-close aria-label="Fechar">×</button></div>
     <p class="lmsg" id="lMsg">Primeira vez? Pede pro admin liberar seu e-mail, depois coloca e-mail e uma senha nova e toca em Criar conta.</p>
@@ -577,8 +653,8 @@ const LABEL={resultado:'Resultado',play:'Play',noticia:'Notícia'};
 const HASH={resultados:'resultado',plays:'play',noticias:'noticia'};
 const TITLES={'':'Últimas',resultado:'Resultados',play:'Plays',noticia:'Notícias'};
 const BASEGAMES=['CS2','Valorant','League of Legends','Rocket League','Fortnite','EA FC','Free Fire','Dota 2'];
-let sobre=null,anchor='',posts=[],teams=[],players=[],db=null,assets=null,uid=null,email='',canEdit=false,canWrite=false,membros=[];
-const ld={posts:false,teams:false,players:false,site:false};
+let camps=[],sobre=null,anchor='',posts=[],teams=[],players=[],db=null,assets=null,uid=null,email='',canEdit=false,canWrite=false,membros=[];
+const ld={posts:false,teams:false,players:false,site:false,camps:false};
 const DEF={lema:$('#hLema').textContent,texto:$('#aText').textContent};
 let noDb=false,timedOut=false,failed=false;
 let view='feed',filter='',game='',type='resultado',armed=null,editing=null,pid=null,lastFocus=null,prevUrl='';
@@ -628,13 +704,55 @@ const media=p=>{if(!p.mediaId)return'';const u=blob(p.mediaId);return String(p.m
 const clip=p=>/^https:\/\//i.test(p.clip||'')?`<a class="clip" href="${esc(p.clip)}" target="_blank" rel="noopener">Assistir o clipe ↗</a>`:'';
 const rowR=p=>{const a=num(p.scoreA),b=num(p.scoreB);return `<button type="button" class="row" data-go="${esc(p.id)}"><span class="${a>b?'w':''}">${esc(p.teamA)}</span><b>${a} : ${b}</b><span class="r ${b>a?'w':''}">${esc(p.teamB)}</span><small>${esc(p.game)}${p.mode?', '+esc(p.mode):''}, ${ago(p.createdAt)}</small></button>`};
 
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const pad=n=>String(n).padStart(2,'0');
+const TROPHY='<svg class="cicon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5v1.5A3 3 0 0 0 8 10.4M16 6h3.5v1.5a3 3 0 0 1-3.5 2.9M12 13v3.5M8.5 20h7M9.5 20l.5-3.5h4l.5 3.5"/></svg>';
+const campById=id=>id?camps.find(c=>c.id===id):null;
+const toLocalInput=ms=>{const d=new Date(ms);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const dayStart=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+function campState(c){const w=num(c.when),now=Date.now();if(c.champ)return'done';if(!w)return'up';if(w>now)return dayStart(w)===dayStart(now)?'today':'up';return now-w<2*864e5?'live':'done'}
+function campLabel(c,st=campState(c)){
+  const w=num(c.when);
+  if(st==='today')return'Hoje às '+pad(new Date(w).getHours())+':'+pad(new Date(w).getMinutes());
+  if(st==='live')return'Rolando';if(st==='done')return'Encerrado';if(!w)return'Em breve';
+  const d=Math.round((dayStart(w)-dayStart(Date.now()))/864e5);return d===1?'Amanhã':`Em ${d} dias`;
+}
+const upcoming=()=>camps.filter(c=>campState(c)!=='done').sort((a,b)=>num(a.when)-num(b.when));
+function campParts(c){
+  const ts=(Array.isArray(c.teams)?c.teams:[]).map(teamById).filter(Boolean);
+  const ps=(Array.isArray(c.players)?c.players:[]).map(id=>players.find(p=>p.id===id)).filter(Boolean);
+  const ex=(Array.isArray(c.extra)?c.extra:[]).map(String).filter(Boolean);
+  return{ts,ps,ex,n:ts.length+ps.length+ex.length};
+}
+function campWho(c){
+  const {ts,ps,ex,n}=campParts(c);if(!n)return'';
+  const av2=[...ts.map(t=>tlogo(t,'sm')),...ps.map(p=>pav(p,'sm')),...ex.map(x=>av('',x,null,'sm'))];
+  return `<div class="cwho">${av2.slice(0,10).join('')}${av2.length>10?`<span class="more">+${av2.length-10}</span>`:''}<span class="n">${n} ${n===1?'participante':'participantes'}</span></div>`;
+}
+const campInfo=c=>(c.format||c.place||c.prize)?`<div class="cinfo">${c.format?`<span>${esc(c.format)}</span>`:''}${c.place?`<span>${esc(c.place)}</span>`:''}${c.prize?`<span>Prêmio <strong>${esc(c.prize)}</strong></span>`:''}</div>`:'';
+const campDate=c=>{const w=num(c.when);if(!w)return'<div class="cdate"><b>?</b><span>data</span></div>';const d=new Date(w);return `<div class="cdate"><b>${d.getDate()}</b><span>${MES[d.getMonth()]}</span><small>${esc(d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''))} · ${pad(d.getHours())}:${pad(d.getMinutes())}</small></div>`};
+function campCard(c){
+  const st=campState(c);
+  return `<a class="ccard${st==='done'?' done':''}" href="#c-${esc(c.id)}">${campDate(c)}<div class="cbody"><div class="ctop">${c.game?`<span class="ptag">${esc(c.game)}</span>`:''}<span class="cst ${st}">${esc(campLabel(c,st))}</span></div><h3>${esc(c.name)}</h3>${campInfo(c)}${campWho(c)}${c.champ?`<span class="champ">${TROPHY}${esc(c.champ)}</span>`:''}</div></a>`;
+}
+const campTag=p=>{const c=campById(p.camp);return c?`<a class="camptag" href="#c-${esc(c.id)}">${esc(c.name)}</a>`:''};
+const rankTable=rk=>rk.length?`<table><thead><tr><th>#</th><th>Time</th><th>V</th><th>D</th><th>Saldo</th></tr></thead><tbody>${rk.map((o,i)=>`<tr><td>${i+1}</td><td><span class="tn">${nlogo(o.n)}${teamLink(o.n)}</span></td><td>${o.v}</td><td>${o.d}</td><td class="${o.s>0?'pos':o.s<0?'neg':''}">${o.s>0?'+':''}${o.s}</td></tr>`).join('')}</tbody></table>`:'<p class="none">A tabela monta sozinha com os resultados do camp.</p>';
+
+function renderCamps(){
+  $('#campsActs').hidden=!canPost();
+  const up=upcoming(),done=camps.filter(c=>campState(c)==='done').sort((a,b)=>num(b.when)-num(a.when));
+  $('#campsUp').innerHTML=up.length?`<div class="cgrid">${up.map(campCard).join('')}</div>`:`<div class="empty-feed">${ld.camps?(canPost()?'Nenhum camp marcado. Cria o primeiro!':'Nenhum camp marcado por enquanto.'):'Carregando…'}</div>`;
+  $('#campsDoneHead').hidden=!done.length;
+  $('#campsDone').innerHTML=done.length?`<div class="cgrid">${done.map(campCard).join('')}</div>`:'';
+}
+
 function card(p,noId){
   const del=can(p)?`<div class="tools"><button type="button" class="del${armed===p.id?' armed':''}" data-del="${esc(p.id)}">${armed===p.id?'Confirmar: apagar post':'Apagar'}</button></div>`:'';
   const idA=noId?'':` id="p-${esc(p.id)}"`;
   if(p.type==='resultado'){
     const a=num(p.scoreA),b=num(p.scoreB),wa=a>b,wb=b>a;
     const line=(p.mvp||p.body)?`<div class="rline">${p.mvp?`<span>MVP <strong>${who(p.mvp)}</strong></span>`:''}${p.body?`<span class="body">${esc(p.body)}</span>`:''}</div>`:'';
-    return `<article class="item k-resultado"${idA}><div class="rrow"><div class="rg"><b>${esc(p.game)}</b><span>${ago(p.createdAt)}${p.sample?' · exemplo':''}</span></div><div class="rt l${wa?' w':''}">${nlogo(p.teamA)}<span>${teamLink(p.teamA)}</span></div><div class="sc"><b class="${wa?'w':''}">${a}</b><b class="${wb?'w':''}">${b}</b></div><div class="rt r2${wb?' w':''}">${nlogo(p.teamB)}<span>${teamLink(p.teamB)}</span></div><div class="rm">${esc(p.mode||'')}</div></div>${line}${del}</article>`;
+    return `<article class="item k-resultado"${idA}><div class="rrow"><div class="rg"><b>${esc(p.game)}</b><span>${ago(p.createdAt)}${p.sample?' · exemplo':''}</span>${campTag(p)}</div><div class="rt l${wa?' w':''}">${nlogo(p.teamA)}<span>${teamLink(p.teamA)}</span></div><div class="sc"><b class="${wa?'w':''}">${a}</b><b class="${wb?'w':''}">${b}</b></div><div class="rt r2${wb?' w':''}">${nlogo(p.teamB)}<span>${teamLink(p.teamB)}</span></div><div class="rm">${esc(p.mode||'')}</div></div>${line}${del}</article>`;
   }
   const info=`<div class="info"><span>${p.game?esc(p.game)+' · ':''}${ago(p.createdAt)}</span><span>por <strong>${who(p.nick||'alguém')}</strong></span>${p.type==='play'&&p.player?`<span>Jogador <strong>${who(p.player)}</strong></span>`:''}${p.sample?'<span class="ex">exemplo</span>':''}</div>`;
   const inner=p.type==='play'?`${media(p)}${p.body?`<p class="body">${esc(p.body)}</p>`:''}${clip(p)}`:(p.body?`<p class="txt">${esc(p.body)}</p>`:'');
@@ -666,7 +784,9 @@ function rankOf(rs){
 }
 function mvpOf(rs){const mv=Object.create(null);for(const r of rs){const k=key(r.mvp);if(k)(mv[k]??={n:String(r.mvp).trim(),c:0}).c++}return Object.values(mv).sort((x,y)=>y.c-x.c)}
 function side(){
-  const rs=results();
+  const rs=results(),nx=upcoming().slice(0,3);
+  $('#sideCamp').hidden=!nx.length;
+  $('#sideCampList').innerHTML=nx.map(c=>{const w=num(c.when),d=w?new Date(w):null;return `<a class="ev" href="#c-${esc(c.id)}"><span class="mini"><b>${d?d.getDate():'?'}</b><i>${d?MES[d.getMonth()]:'data'}</i></span><span><strong>${esc(c.name)}</strong><small>${esc(campLabel(c))}${c.game?' · '+esc(c.game):''}</small></span></a>`}).join('');
   $('#results').innerHTML=rs.length?rs.slice(0,8).map(rowR).join(''):'<p class="none">Nenhum resultado ainda.</p>';
   const rk=rankOf(rs).slice(0,10);
   $('#rankTitle').textContent=game?'Ranking em '+(posts.find(inGame)?.game||''):'Ranking';
@@ -697,7 +817,8 @@ function home(){
     $('#aHl').innerHTML=row('Líder do ranking',rk?`${teamLink(rk.n)}<small>${rk.v}V ${rk.d}D</small>`:'–')
       +row('Rei do MVP',mv?`${who(mv.n)}<small>${mv.c}×</small>`:'–')
       +row('Jogo mais postado',gm?esc(gm.n):'–')
-      +row('Última play',lp?`<button type="button" data-go="${esc(lp.id)}">${esc(lp.title)}</button>`:'–');
+      +row('Última play',lp?`<button type="button" data-go="${esc(lp.id)}">${esc(lp.title)}</button>`:'–')
+      +row('Próximo camp',upcoming()[0]?`<a class="lk" href="#c-${esc(upcoming()[0].id)}">${esc(upcoming()[0].name)}</a><small>${esc(campLabel(upcoming()[0]))}</small>`:'–');
   }
   const inv=/^https:\/\//i.test(s.convite||'')?s.convite:'';
   const jb=inv?`<a class="btn" href="${esc(inv)}" target="_blank" rel="noopener">Entrar no grupo ↗</a>`:'';
@@ -750,8 +871,20 @@ function renderTimes(){
 const own=(k,o)=>{if(!can(o))return'';const a=k+':'+o.id;return `<div class="own"><button type="button" class="btn" data-edit="${esc(a)}">Editar</button><button type="button" class="del${armed===a?' armed':''}" data-delx="${esc(a)}">${armed===a?'Confirmar: apagar':'Apagar'}</button></div>`};
 const link=u=>/^https:\/\//i.test(u||'')?`<a class="clip" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/i,'').slice(0,40))} ↗</a>`:'';
 
+function renderCamp(el){
+  const back='<a class="back" href="#campeonatos">← Campeonatos</a>',c=campById(pid);
+  if(!c){el.innerHTML=back+`<div class="empty-feed">${ld.camps?'Esse campeonato não existe mais.':'Carregando…'}</div>`;return}
+  const st=campState(c),w=num(c.when),rs=posts.filter(p=>p.type==='resultado'&&p.camp===c.id),{ts,ps,ex,n}=campParts(c);
+  const left=w>Date.now()?Math.ceil((w-Date.now())/36e5):0,falta=left>48?Math.round(left/24)+' dias':left?left+' h':'';
+  const who2=[...ts.map(t=>`<a class="pcard" href="#t-${esc(t.id)}">${tlogo(t,'md')}<strong>${esc(t.name)}</strong>${t.tag?`<span class="tn">${esc(t.tag)}</span>`:''}</a>`),...ps.map(pcard),...ex.map(x=>`<div class="pcard">${av('',x,null,'md')}<strong>${esc(x)}</strong></div>`)].join('');
+  el.innerHTML=back+`<section class="prof" style="--c:${st==='done'?'#8d9bbd':'#ffd400'}">${campDate(c)}<div><h2 class="pname">${esc(c.name)}</h2><div class="meta">${c.game?`<span class="tag">${esc(c.game)}</span>`:''}<span class="cst ${st}">${esc(campLabel(c,st))}</span>${c.champ?`<span class="champ">${TROPHY}${esc(c.champ)}</span>`:''}</div><div class="stats"><div><b>${n}</b><span>Participantes</span></div><div><b>${rs.length}</b><span>Jogos</span></div>${falta?`<div><b>${falta}</b><span>Pra começar</span></div>`:''}</div>${campInfo(c)?`<div style="margin-top:12px">${campInfo(c)}</div>`:''}</div></section>`
+    +(c.desc?`<p class="bio">${esc(c.desc)}</p>`:'')+link(c.link)+own('camp',c)
+    +`<div class="pcols"><section><h3 class="ph">Quem joga</h3>${who2?`<div class="pgrid">${who2}</div>`:'<p class="none">Ninguém confirmado ainda.</p>'}<h3 class="ph" style="margin-top:26px">Jogos do campeonato</h3>${rs.length?rs.map(x=>card(x,1)).join(''):'<p class="none">Nenhum jogo postado. Na hora de postar o resultado, escolhe este campeonato.</p>'}${canPost()?`<p style="margin-top:12px"><button type="button" class="btn post" data-open data-camp="${esc(c.id)}">Postar resultado do camp</button></p>`:''}</section><section class="panel"><h3>Tabela</h3>${rankTable(rankOf(rs))}</section></div>`;
+}
+
 function renderProfile(){
   const el=$('#vProfile'),back='<a class="back" href="#times">← Times e jogadores</a>';
+  if(view==='camp')return renderCamp(el);
   if(view==='player'){
     const p=players.find(x=>x.id===pid);
     if(!p){el.innerHTML=back+`<div class="empty-feed">${ld.players?'Esse jogador não está mais cadastrado.':'Carregando…'}</div>`;return}
@@ -788,11 +921,11 @@ function feedHtml(list){
 }
 
 function render(){
-  const cur=view==='feed'?(anchor||filter):'times';
+  const cur=view==='feed'?(anchor||filter):(view==='camps'||view==='camp')?'camps':'times';
   for(const a of $$('[data-f]')){if(a.dataset.f===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   document.body.dataset.view=view==='feed'?(filter||'tudo'):view;
   const atHome=view==='feed'&&!filter;$('#home').hidden=!atHome;if(atHome)home();
-  $('#vFeed').hidden=view!=='feed';$('#vTimes').hidden=view!=='times';$('#vProfile').hidden=view!=='player'&&view!=='team';
+  $('#vFeed').hidden=view!=='feed';$('#vTimes').hidden=view!=='times';$('#vCamps').hidden=view!=='camps';$('#vProfile').hidden=!['player','team','camp'].includes(view);
   $('#openPost').hidden=noDb||canWrite===false;$('#loginBtn').hidden=noDb||!!uid;$('#logoutBtn').hidden=!uid;
   lists();crawl();
   if(view==='feed'){
@@ -802,7 +935,7 @@ function render(){
     hero();side();$('#vProfile').innerHTML='';
   }else{
     $('#feed').innerHTML='';
-    if(view==='times'){renderTimes();$('#vProfile').innerHTML=''}else renderProfile();
+    if(view==='times'){renderTimes();$('#vProfile').innerHTML=''}else if(view==='camps'){renderCamps();$('#vProfile').innerHTML=''}else renderProfile();
   }
   status();
 }
@@ -810,6 +943,8 @@ function render(){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));armed=null;anchor=h==='sobre'?'sobre':'';
   if(h==='times')view='times';
+  else if(h==='campeonatos')view='camps';
+  else if(/^c-[a-z0-9-]+$/.test(h)){view='camp';pid=h.slice(2)}
   else if(/^j-[a-z0-9-]+$/.test(h)){view='player';pid=h.slice(2)}
   else if(/^t-[a-z0-9-]+$/.test(h)){view='team';pid=h.slice(2)}
   else{view='feed';filter=HASH[h]||''}
@@ -838,9 +973,14 @@ function openModal(f){
 function closeModal(){modal.hidden=true;document.body.style.overflow='';if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=''}lastFocus?.focus?.()}
 
 function setType(t){type=t;form.dataset.t=t;for(const b of $$('#seg button'))b.setAttribute('aria-pressed',b.dataset.t===t);$('#bodyLabel').textContent=t==='noticia'?'Texto':t==='play'?'Descrição (opcional)':'Comentário (opcional)';$('#err').textContent=''}
-function openPost(){
+function openPost(campId){
   if(!canPost())return;
-  if(view==='feed'&&filter)setType(filter);
+  if(campId)setType('resultado');else if(view==='feed'&&filter)setType(filter);
+  const cs=[...upcoming(),...camps.filter(c=>campState(c)==='done').sort((a,b)=>num(b.when)-num(a.when)).slice(0,10)];
+  $('#campWrap').hidden=!cs.length;
+  $('#f-camp').innerHTML='<option value="">Nenhum (amistoso)</option>'+cs.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  $('#f-camp').value=campById(campId)?campId:'';
+  const cc=campById(campId);if(cc?.game&&!$('#f-game').value)$('#f-game').value=cc.game;
   try{$('#f-nick').value||=localStorage.getItem('s3dex-nick')||''}catch(e){}
   if(game&&!$('#f-game').value)$('#f-game').value=posts.find(inGame)?.game||'';
   $('#mediaWrap').hidden=!assets;
@@ -877,22 +1017,22 @@ const aliases=(old,f,now)=>[...new Set([...(Array.isArray(old?.aliases)?old.alia
 
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,a');if(!t)return;const ds=t.dataset;
-  if(t.id==='openPost'||'open' in ds)return openPost();
+  if(t.id==='openPost'||'open' in ds)return openPost(ds.camp);
   if('close' in ds)return closeModal();
   if(t.id==='aEdit')return openSobre();
   if(t.getAttribute('href')==='#sobre'&&location.hash==='#sobre'){e.preventDefault();return toSobre()}
   if(ds.go)return go(ds.go);
   if(ds.g!==undefined){game=ds.g;return render()}
   if(ds.t&&t.closest('#seg'))return setType(ds.t);
-  if(ds.new)return ds.new==='team'?openTeam():openPlayer(null,ds.team);
-  if(ds.edit){const [k,id]=ds.edit.split(':');return k==='team'?openTeam(teamById(id)):openPlayer(players.find(p=>p.id===id))}
+  if(ds.new)return ds.new==='camp'?openCamp():ds.new==='team'?openTeam():openPlayer(null,ds.team);
+  if(ds.edit){const [k,id]=ds.edit.split(':');return k==='camp'?openCamp(campById(id)):k==='team'?openTeam(teamById(id)):openPlayer(players.find(p=>p.id===id))}
   if(ds.del||ds.delx){
     const a=ds.del||ds.delx;
     if(armed!==a){armed=a;render();setTimeout(()=>{if(armed===a){armed=null;render()}},4000);return}
     armed=null;t.disabled=true;
     try{
       if(ds.del)await db.collection('posts').doc(a).delete();
-      else{const [k,id]=a.split(':');await db.collection(k==='team'?'teams':'players').doc(id).delete();location.hash='times'}
+      else{const [k,id]=a.split(':');await db.collection(k==='team'?'teams':k==='camp'?'camps':'players').doc(id).delete();location.hash=k==='camp'?'campeonatos':'times'}
     }catch(x){t.disabled=false;t.textContent='Não deu pra apagar'}
     return;
   }
@@ -915,7 +1055,7 @@ form.addEventListener('submit',e=>{
   const d={type,game:v('game'),nick:v('nick'),body:v('body'),createdAt:Date.now(),authorId:uid||''};
   let er='';
   if(type==='resultado'){
-    Object.assign(d,{teamA:v('ta'),teamB:v('tb'),mode:v('mode'),mvp:v('mvp')});
+    Object.assign(d,{teamA:v('ta'),teamB:v('tb'),mode:v('mode'),mvp:v('mvp'),camp:campById($('#f-camp').value)?$('#f-camp').value:''});
     const sa=v('sa'),sb=v('sb');
     if(!d.teamA||!d.teamB)er='Preenche os dois times.';
     else if(sa===''||sb===''||num(sa)<0||num(sb)<0)er='Coloca o placar dos dois lados.';
@@ -939,7 +1079,7 @@ form.addEventListener('submit',e=>{
     try{localStorage.setItem('s3dex-nick',d.nick)}catch(x){}
     await db.collection('posts').add(clean(d));
     const nick=d.nick;form.reset();$('#f-nick').value=nick;
-    return()=>{if(view!=='feed'||(filter&&filter!==type))location.hash=''};
+    return()=>{if(view==='camp')return render();if(view!=='feed'||(filter&&filter!==type))location.hash=''};
   });
 });
 
@@ -958,6 +1098,32 @@ $('#formSobre').addEventListener('submit',e=>{
       if(del.length){const {error}=await sb.from('membros').delete().in('email',del).eq('role','membro');if(error)throw sbErr(error)}
     }
     return()=>{location.hash='sobre'};
+  });
+});
+
+function openCamp(c){
+  if(!canPost())return;editing=c||null;
+  $('#cTitle').textContent=c?'Editar campeonato':'Novo campeonato';
+  for(const k of ['name','game','format','place','prize','link','desc','champ'])$('#c-'+k).value=c?.[k]||'';
+  $('#c-when').value=num(c?.when)?toLocalInput(num(c.when)):'';
+  $('#c-extra').value=(Array.isArray(c?.extra)?c.extra:[]).join(', ');
+  const ts=new Set(c?.teams||[]),ps=new Set(c?.players||[]);
+  $('#c-teams').innerHTML=teams.length?[...teams].sort((a,b)=>key(a.name).localeCompare(key(b.name))).map(t=>`<label><input type="checkbox" value="${esc(t.id)}"${ts.has(t.id)?' checked':''}>${esc(t.name)}</label>`).join(''):'<p class="none">Nenhum time cadastrado.</p>';
+  $('#c-players').innerHTML=players.length?[...players].sort(byNick).map(p=>`<label><input type="checkbox" value="${esc(p.id)}"${ps.has(p.id)?' checked':''}>${esc(p.nick)}</label>`).join(''):'<p class="none">Nenhum jogador cadastrado.</p>';
+  $('#cErr').textContent='';openModal($('#formCamp'));
+}
+$('#formCamp').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$('#c-'+id).value.trim(),err=$('#cErr'),ed=editing,name=v('name'),wv=$('#c-when').value,w=wv?new Date(wv).getTime():NaN;
+  if(!name){err.textContent='Dá um nome pro campeonato.';return}
+  if(!Number.isFinite(w)){err.textContent='Coloca a data e a hora.';return}
+  if(v('link')&&!/^https:\/\//i.test(v('link'))){err.textContent='O link precisa começar com https://';return}
+  const picked=sel=>$$(sel+' input:checked').map(i=>i.value);
+  save($('#cSend'),err,async()=>{
+    const d={name,game:v('game'),when:w,format:v('format'),place:v('place'),prize:v('prize'),link:v('link'),desc:v('desc'),champ:v('champ'),teams:picked('#c-teams'),players:picked('#c-players'),extra:v('extra').split(',').map(x=>x.trim()).filter(Boolean).slice(0,40),createdAt:ed?.createdAt||Date.now(),updatedAt:Date.now(),authorId:ed?.authorId||uid||''};
+    const id=ed?.id||mkId(name);
+    await db.collection('camps').doc(id).set(clean(d));
+    return()=>{location.hash='c-'+id};
   });
 });
 
@@ -1075,13 +1241,14 @@ $('#lNew').addEventListener('click',()=>auth('new'));
   const fail=()=>{clearTimeout(timer);failed=true;ld.posts=ld.teams=ld.players=true;render()};
   const listen=(qq,k,f)=>qq.onSnapshot(sn=>{
     const rows=sn.docs.map(x=>({...x.data(),id:x.id})).filter(f);
-    if(k==='posts')posts=rows;else if(k==='teams')teams=rows;else players=rows;
+    if(k==='posts')posts=rows;else if(k==='teams')teams=rows;else if(k==='camps')camps=rows;else players=rows;
     ld[k]=true;if(k==='posts'){timedOut=false;clearTimeout(timer)}
     if(modal.hidden||k==='posts')render();else lists();
   },fail);
   listen(db.collection('posts').orderBy('createdAt','desc').limit(300),'posts',ok);
   listen(db.collection('teams').limit(300),'teams',okName('name'));
   listen(db.collection('players').limit(500),'players',okName('nick'));
+  listen(db.collection('camps').limit(200),'camps',okName('name'));
   db.collection('site').limit(10).onSnapshot(sn=>{sobre=sn.docs.map(x=>({...x.data(),id:x.id})).find(r=>r.id==='sobre')||null;ld.site=true;if(modal.hidden)render()},()=>{ld.site=true;render()});
   sb.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{const c=p.new?.collection||p.old?.collection;if(c)reload(c);else for(const k in loaders)reload(k)}).subscribe();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const k in loaders)reload(k)});
